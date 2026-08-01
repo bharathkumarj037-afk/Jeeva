@@ -1,0 +1,103 @@
+/* ==========================================================================
+   ANIMATIONS — keyframes, AOS-independent transitions, micro-interactions
+   ========================================================================== */
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(4deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--ink-70) 20%, #fff 40%, var(--ink-70) 60%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 3.5s linear infinite;
+}
+
+@keyframes sparklePop {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: scale(1.2) rotate(180deg); opacity: 0; }
+}
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: sparklePop 1s ease-out forwards;
+  color: var(--pink-soft);
+}
+
+/* Card tilt / hover glow handled via VanillaTilt JS + these support styles */
+.tilt-glow {
+  position: relative;
+}
+.tilt-glow::after {
+  content: '';
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  background: var(--grad-main);
+  opacity: 0;
+  z-index: -1;
+  filter: blur(16px);
+  transition: opacity 0.4s ease;
+}
+.tilt-glow:hover::after { opacity: 0.5; }
+
+/* Polaroid entrance */
+@keyframes polaroidIn {
+  0% { opacity: 0; transform: translateY(40px) rotate(0deg) scale(0.9); }
+  100% { opacity: 1; transform: var(--polaroid-rot, rotate(0deg)); }
+}
+.polaroid.animate-in { animation: polaroidIn 0.8s var(--ease-out) forwards; }
+
+/* Notification pop */
+@keyframes notifPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.notif-pop { animation: notifPop 0.6s var(--ease-out); }
+
+/* Typing cursor already in style.css */
+
+/* Fireworks particle */
+@keyframes fadeRise {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.4); }
+}
+
+/* Gentle pulsing ring for password lock icon */
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,95,162,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(255,95,162,0); }
+}
+.password-card .lock-icon { animation: ringPulse 2.2s infinite; }
+
+/* Section fade helpers used by ScrollTrigger via class toggling */
+.gsap-fade-up { opacity: 0; transform: translateY(60px); }
+.gsap-fade { opacity: 0; }
+.gsap-scale-in { opacity: 0; transform: scale(0.8); }
+.gsap-slide-left { opacity: 0; transform: translateX(-60px); }
+.gsap-slide-right { opacity: 0; transform: translateX(60px); }
+
+/* Confetti canvas layer */
+#confetti-canvas { position: fixed; inset: 0; z-index: 9500; pointer-events: none; }
+
+/* Handwriting draw-in for Tamil poem (stroke-like fade) */
+@keyframes handwriteIn {
+  0% { opacity: 0; filter: blur(6px); letter-spacing: 0.3em; }
+  100% { opacity: 1; filter: blur(0); letter-spacing: normal; }
+}
+.handwrite-in { animation: handwriteIn 1.6s var(--ease-out) forwards; }
+
+/* Button ripple already defined in style.css */
+
+/* Loading heart glow pulse */
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(255,95,162,0.5)); }
+  50% { filter: drop-shadow(0 0 24px rgba(155,92,255,0.8)); }
+}

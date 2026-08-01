@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>A Special Friendship Day Gift for Pinky ❤️</title>
+<meta name="description" content="A premium interactive Friendship Day gift, made with love — for Pinky." />
+<meta name="theme-color" content="#0d0620" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500;600;700&family=Catamaran:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+<!-- App styles -->
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<a href="#hero" class="skip-link">Skip to content</a>
+
+<!-- Background layers -->
+<div class="glow-orb orb-1" aria-hidden="true"></div>
+<div class="glow-orb orb-2" aria-hidden="true"></div>
+<div class="glow-orb orb-3" aria-hidden="true"></div>
+<div id="particles-js" aria-hidden="true"></div>
+<div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<!-- ==================================================================
+     1. LOADING SCREEN
+     ================================================================== -->
+<div id="loading-screen" role="status" aria-live="polite">
+  <div class="loader-heart" aria-hidden="true"></div>
+  <p class="loader-text">Preparing Something Special...</p>
+  <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
+</div>
+
+<!-- ==================================================================
+     2. PASSWORD SCREEN
+     ================================================================== -->
+<div id="password-screen">
+  <div class="password-card glass" id="password-card">
+    <div class="lock-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+    <h2>Only Pinky Can Unlock ❤️</h2>
+    <p>This little world was made just for you.</p>
+    <form id="password-form" autocomplete="off">
+      <div class="password-input-wrap">
+        <input type="password" id="password-input" placeholder="Enter the password" aria-label="Password" required />
+        <button type="button" class="toggle-pw" id="toggle-password" aria-label="Show password">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+      <p class="pw-error" id="password-error"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+        Unlock <i class="fa-solid fa-heart"></i>
+      </button>
+    </form>
+    <p class="hint">Hint: it's the name I call you most ❤️</p>
+  </div>
+</div>
+
+<main>
+
+<!-- ==================================================================
+     3. HERO
+     ================================================================== -->
+<section id="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">for the one and only —</span>
+    <h1 class="hero-title">Happy Friendship Day ❤️</h1>
+    <p class="hero-sub">
+      <span id="hero-typed">For My Dearest Pinky</span>
+    </p>
+    <a href="#banner" class="btn btn-primary">Open Your Gift <i class="fa-solid fa-gift"></i></a>
+  </div>
+  <div class="hero-scroll">
+    <div class="mouse"><span></span></div>
+    scroll
+  </div>
+</section>
+
+<!-- ==================================================================
+     4. HAPPY FRIENDSHIP DAY BANNER
+     ================================================================== -->
+<section id="banner" class="section">
+  <div class="reveal-scale" style="margin:0 auto; text-align:center;">
+    <h2 class="banner-heading">Happy Friendship Day, Pinky</h2>
+    <div class="banner-hearts" aria-hidden="true">
+      <i class="fa-solid fa-heart"></i>
+      <i class="fa-solid fa-heart"></i>
+      <i class="fa-solid fa-heart"></i>
+    </div>
+  </div>
+</section>
+
+<p class="floating-quote" data-quote-slot></p>
+
+<!-- ==================================================================
+     5. SECRET MESSAGE NOTIFICATION
+     ================================================================== -->
+<section id="secret-message" class="section">
+  <div class="eyebrow" style="justify-content:center; display:flex;">a little surprise</div>
+  <h2 class="section-title reveal-up" style="text-align:center;">You've Got a Secret Message</h2>
+  <div class="notif-wrap reveal-up">
+    <div class="notification glass notif-pop" id="secret-notification" tabindex="0" role="button" aria-expanded="false" aria-label="Open secret message notification">
+      <div class="app-icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+      <div class="notif-body">
+        <div class="notif-top">
+          <span class="notif-app-name">New Secret Message</span>
+          <span class="notif-time">now</span>
+        </div>
+        <div class="notif-title">Best Friend ❤️</div>
+        <div class="notif-text">You have one unread memory gift.</div>
+        <div class="notif-tap">Tap to unlock →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notif-expanded glass" id="notif-expanded">
+    <p class="tamil-text">
+      காரணம் இல்லாமல் கலைந்தது போல இது கனவு இல்லை...<br />
+      காரணம் சொல்லி பிரிந்தது போல இது காதலும் இல்லை...<br />
+      உயிர் உள்ள வரை தொடரும் நம் உண்மையான நட்பு ❤️
+    </p>
+    <p class="thanglish-text">
+      Kaaranam illaamal kalainthadhu pola idhu kanavu illai...<br />
+      Kaaranam solli pirindhadhu pola idhu kaadhalum illai...<br />
+      Uyir ulla varai thodarum nam unmaiyana natpu ❤️
+    </p>
+  </div>
+</section>
+
+<!-- ==================================================================
+     6. TYPING LETTER
+     ================================================================== -->
+<section id="typing-letter" class="section">
+  <div class="eyebrow" style="justify-content:center; display:flex;">from my heart, one word at a time</div>
+  <h2 class="section-title reveal-up" style="text-align:center;">A Letter For You</h2>
+  <div class="letter-glass glass">
+    <p id="typed-letter-output" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ==================================================================
+     7. WHY YOU'RE SPECIAL
+     ================================================================== -->
+<section id="why-special" class="section">
+  <div class="eyebrow">why you</div>
+  <h2 class="section-title">Why You're Special</h2>
+  <p class="section-sub">Five simple truths, and still not enough words to cover it all.</p>
+  <div class="cards-grid">
+    <div class="special-card glass tilt-glow reveal-up">
+      <div class="icon">❤️</div>
+      <p>My Safe Place</p>
+    </div>
+    <div class="special-card glass tilt-glow reveal-up">
+      <div class="icon">🌸</div>
+      <p>The Friend Who Understands Me Without Words</p>
+    </div>
+    <div class="special-card glass tilt-glow reveal-up">
+      <div class="icon">✨</div>
+      <p>The Reason Behind My Smile</p>
+    </div>
+    <div class="special-card glass tilt-glow reveal-up">
+      <div class="icon">🫶</div>
+      <p>My Biggest Support</p>
+    </div>
+    <div class="special-card glass tilt-glow reveal-up" style="grid-column: span 1;">
+      <div class="icon">🌈</div>
+      <p>One Of The Most Beautiful Chapters Of My Life</p>
+    </div>
+  </div>
+</section>
+
+<p class="floating-quote" data-quote-slot></p>
+
+<!-- ==================================================================
+     8. FRIENDSHIP TIMELINE
+     ================================================================== -->
+<section id="timeline" class="section">
+  <div class="eyebrow">our story</div>
+  <h2 class="section-title">Friendship Timeline</h2>
+  <p class="section-sub">From the very first hello, to forever.</p>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-dot"></div><h3>We Met ❤️</h3><p>The moment our paths crossed, without either of us knowing what it would become.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><h3>First Conversation</h3><p>A simple hello that turned into hours of talking like we'd known each other forever.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><h3>First Laugh</h3><p>The moment I knew this friendship was going to be something special.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><h3>Beautiful Memories</h3><p>Countless moments, big and small, that I'll carry with me always.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><h3>Today</h3><p>Still here, still grateful, still smiling because of you.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><h3>Forever</h3><p>Wherever life takes us, this is one story that never ends.</p></div>
+  </div>
+</section>
+
+<!-- ==================================================================
+     9. MEMORY GALLERY
+     ================================================================== -->
+<section id="memory-gallery" class="section">
+  <div class="eyebrow" style="justify-content:center; display:flex;">frozen in time</div>
+  <h2 class="section-title reveal-up" style="text-align:center;">Memory Gallery</h2>
+  <p class="section-sub" style="margin-left:auto; margin-right:auto; text-align:center;">A few of my favorite moments with you. Tap a photo to see the next.</p>
+
+  <div class="gallery-stage">
+    <div class="polaroid-track" id="polaroid-track">
+      <div class="polaroid"><img src="assets/photos/photo1.jpeg" alt="Memory together, moment one" loading="lazy" /><div class="caption">moment one</div></div>
+      <div class="polaroid"><img src="assets/photos/photo2.jpeg" alt="Memory together, moment two" loading="lazy" /><div class="caption">moment two</div></div>
+      <div class="polaroid"><img src="assets/photos/photo3.jpeg" alt="Memory together, moment three" loading="lazy" /><div class="caption">moment three</div></div>
+      <div class="polaroid"><img src="assets/photos/photo4.jpeg" alt="Memory together, moment four" loading="lazy" /><div class="caption">moment four</div></div>
+      <div class="polaroid"><img src="assets/photos/photo5.jpeg" alt="Memory together, moment five" loading="lazy" /><div class="caption">moment five</div></div>
+    </div>
+  </div>
+  <div class="gallery-nav">
+    <button id="gallery-prev" aria-label="Previous photo"><i class="fa-solid fa-arrow-left"></i></button>
+    <button id="gallery-next" aria-label="Next photo"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+  <div class="gallery-dots" id="gallery-dots"></div>
+</section>
+
+<p class="floating-quote" data-quote-slot></p>
+
+<!-- ==================================================================
+     11. LOVE LETTER (Envelope)
+     ================================================================== -->
+<section id="love-letter" class="section">
+  <div class="eyebrow" style="justify-content:center; display:flex;">one more, sealed with love</div>
+  <h2 class="section-title reveal-up" style="text-align:center;">A Love Letter, Just Because</h2>
+  <div class="envelope-scene">
+    <div class="envelope" id="love-envelope" tabindex="0" role="button" aria-label="Open the envelope to read the letter">
+      <div class="envelope-back"></div>
+      <div class="envelope-letter">
+        Dear Pinky ❤️,<br /><br />
+        Sometimes life surprises us by bringing someone so special that even ordinary days become unforgettable.<br /><br />
+        Thank you for standing beside me. Thank you for believing in me. Thank you for making me smile.<br /><br />
+        Your kindness, your care, your support, and your presence have become precious parts of my life.<br /><br />
+        Some friendships become family. Some memories become treasures. You are both.<br /><br />
+        No matter how busy life becomes, I hope we continue creating beautiful memories together.<br /><br />
+        Happy Friendship Day ❤️<br />
+        Always wishing for your happiness.<br />
+        — Bharath
+      </div>
+      <div class="envelope-front-bottom"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-heart-seal"><i class="fa-solid fa-heart"></i></div>
+    </div>
+  </div>
+  <p class="envelope-hint" style="text-align:center;">tap the envelope to open it</p>
+</section>
+
+<!-- ==================================================================
+     12. TAMIL POEM SECTION
+     ================================================================== -->
+<section id="tamil-poem" class="section">
+  <div class="eyebrow" style="justify-content:center; display:flex;">in my mother tongue</div>
+  <h2 class="section-title reveal-up" style="text-align:center;">Written From the Heart</h2>
+
+  <div class="poem-block glass reveal-up handwrite-in">
+    <p class="tamil">
+      சிறகில்லா பறவையும் நீ<br />
+      சிரிப்பாயும் கண்ணீரும் நீ<br />
+      உயிரற்ற பொருளாக நீ இருந்தும்<br />
+      எனக்கு மட்டும் கிடைத்த உன் இதயத்துடிப்பு ❤️
+    </p>
+    <p class="thanglish">
+      Siragillaa paravaiyum nee...<br />
+      Sirippaayum kanneerayum nee...<br />
+      Uyiratra porulaaga nee irundhaalum...<br />
+      Enakku mattum kidaitha un idhaya thudippu... ❤️
+    </p>
+  </div>
+
+  <div class="poem-divider"><i class="fa-solid fa-heart"></i></div>
+
+  <div class="poem-block glass reveal-up handwrite-in">
+    <p class="tamil">
+      காரணம் இல்லாமல் கலைந்தது போல இது கனவு இல்லை...<br /><br />
+      காரணம் சொல்லி பிரிந்தது போல இது காதலும் இல்லை...<br /><br />
+      உயிர் உள்ள வரை தொடரும் நம் உண்மையான நட்பு ❤️
+    </p>
+    <p class="thanglish">
+      Kaaranam illaamal kalainthadhu pola idhu kanavu illai...<br /><br />
+      Kaaranam solli pirindhadhu pola idhu kaadhalum illai...<br /><br />
+      Uyir ulla varai thodarum nam unmaiyana natpu ❤️
+    </p>
+  </div>
+</section>
+
+<!-- ==================================================================
+     13. SURPRISE GIFT BOX
+     ================================================================== -->
+<section id="gift-box-section" class="section">
+  <div class="eyebrow" style="justify-content:center; display:flex;">one last surprise</div>
+  <h2 class="section-title reveal-up" style="text-align:center;">Open Your Gift</h2>
+  <div class="gift-scene">
+    <div class="gift-box" id="gift-box" tabindex="0" role="button" aria-label="Open the gift box">
+      <div class="gift-glow"></div>
+      <div class="gift-base"></div>
+      <div class="gift-ribbon-v"></div>
+      <div class="gift-ribbon-h"></div>
+      <div class="gift-lid"></div>
+    </div>
+    <p class="gift-hint">tap the box</p>
+    <div class="gift-message glass" id="gift-message">
+      "You are the best gift life ever gave me." 🎁❤️
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================
+     14. COUNTDOWN / COUNTERS
+     ================================================================== -->
+<section id="counters" class="section">
+  <div class="eyebrow">in numbers that don't really do it justice</div>
+  <h2 class="section-title">Us, Counted</h2>
+  <div class="counters-grid">
+    <div class="counter-card glass"><div class="counter-num" data-target="1000+">0</div><div class="counter-label">Friendship</div></div>
+    <div class="counter-card glass"><div class="counter-num" data-target="Infinite">0</div><div class="counter-label">Smiles</div></div>
+    <div class="counter-card glass"><div class="counter-num" data-target="Forever">0</div><div class="counter-label">Memories</div></div>
+  </div>
+</section>
+
+<!-- ==================================================================
+     15. FIREWORKS CELEBRATION
+     ================================================================== -->
+<section id="celebration" class="section">
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <h2 class="celebration-title">Celebrating You Today &amp; Always ❤️</h2>
+</section>
+
+<!-- ==================================================================
+     16. FINAL WISHES
+     ================================================================== -->
+<section id="final-wish">
+  <div class="final-wish-inner">
+    <p>Some people walk into our lives and leave footprints on our hearts.</p>
+    <p><strong>Pinky,</strong> you'll always be one of them.</p>
+    <p>Thank you — for every smile, every memory, every laugh, every moment.</p>
+    <p>No matter where life takes us, I hope our memories never fade.</p>
+    <p>I hope our smiles never disappear. I hope our friendship always stays beautiful.</p>
+    <p>Happy Friendship Day ❤️</p>
+    <p class="signature">— Bharath</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================================================================
+     10. MUSIC PLAYER (floating)
+     ================================================================== -->
+<div id="music-player" class="glass">
+  <button id="music-tuck-btn" aria-label="Toggle player" style="margin-right:-4px;">
+    <i class="fa-solid fa-music"></i>
+  </button>
+  <div class="music-art" id="music-art"><i class="fa-solid fa-heart" style="font-size:.8rem;"></i></div>
+  <div class="music-info">
+    <div class="music-title">Nambiye</div>
+    <div class="music-artist">for Pinky ❤️</div>
+  </div>
+  <div class="music-controls">
+    <button id="music-play-btn" aria-label="Play music"><i class="fa-solid fa-play"></i></button>
+    <button id="music-mute-btn" aria-label="Mute"><i class="fa-solid fa-volume-high"></i></button>
+  </div>
+  <div class="music-progress" id="music-progress"><div class="music-progress-fill" id="music-progress-fill"></div></div>
+  <audio id="bg-audio" loop preload="none">
+    <source src="assets/music/nambiye.mp3" type="audio/mpeg" />
+  </audio>
+</div>
+
+<!-- ==================================================================
+     17. BACK TO TOP
+     ================================================================== -->
+<button id="back-to-top" aria-label="Back to top">
+  <i class="fa-solid fa-heart"></i>
+</button>
+
+<!-- ==================================================================
+     18. FOOTER
+     ================================================================== -->
+<footer>
+  <p>Made with <span class="heart-inline"><i class="fa-solid fa-heart"></i></span> by Bharath</p>
+  <p class="footer-sub">Happy Friendship Day, Pinky</p>
+</footer>
+
+<!-- ==================================================================
+     LIBRARIES (CDN)
+     ================================================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+<!-- App scripts -->
+<script src="js/gallery.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/music.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

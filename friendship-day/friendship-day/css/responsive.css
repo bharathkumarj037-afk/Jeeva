@@ -1,0 +1,57 @@
+/* ==========================================================================
+   RESPONSIVE — mobile, tablet, laptop, desktop
+   ========================================================================== */
+
+/* Large desktop */
+@media (min-width: 1600px) {
+  .section { max-width: 1500px; }
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .cards-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .section { padding: 6rem 5vw; }
+  .polaroid-track { max-width: 320px; height: 420px; }
+  .envelope { height: 220px; }
+  #music-player { bottom: 1rem; left: 1rem; }
+  #back-to-top { bottom: 1rem; right: 1rem; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .section { padding: 4.5rem 6vw; }
+  .section-title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+  .hero-title { font-size: clamp(2.1rem, 10vw, 3rem); }
+  .cards-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .special-card { padding: 1.8rem 1rem; }
+  .counters-grid { grid-template-columns: 1fr; }
+  .polaroid-track { max-width: 260px; height: 340px; }
+  .polaroid { padding: 10px 10px 46px; }
+  .polaroid .caption { font-size: 1.05rem; bottom: 10px; }
+  .gallery-nav button { width: 40px; height: 40px; }
+  .password-card { padding: 2.4rem 1.6rem; }
+  .letter-glass { padding: 1.6rem 1.3rem; font-size: 1.1rem; min-height: 320px; }
+  .gift-box { width: 150px; height: 135px; }
+  .notification { max-width: 100%; }
+  .music-title { max-width: 90px; }
+  #music-player.tucked { transform: translateX(calc(-100% + 50px)); }
+  .btn { padding: 0.8rem 1.6rem; font-size: 0.88rem; }
+  .cursor-dot, .cursor-ring { display: none; }
+  body { cursor: auto; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 2rem; }
+}
+
+/* Landscape phones */
+@media (max-height: 480px) and (orientation: landscape) {
+  #loading-screen, #password-screen { padding: 1rem; }
+  #hero { min-height: auto; padding: 6rem 6vw 4rem; }
+}
